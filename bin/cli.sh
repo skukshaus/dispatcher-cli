@@ -5,13 +5,19 @@
 COMMAND=${1,,}
 ACTION=${2,,}
 
-HOME_DIRECTORY=$(dirname $(dirname $(dirname $0)))
-REPO_DIRECTORY="${HOME_DIRECTORY}/repos"
-COMMAND_ROOT="${HOME_DIRECTORY}/cli/commands/${COMMAND}"
+export HOMEDIR=$(dirname $(dirname $(dirname $0)))
+export REPODIR="${HOMEDIR}/repos"
+export CMDROOT="${HOMEDIR}/cli/commands/${COMMAND}"
 
 
 if [ -z $ACTION ]; then
-    SCRIPT="${COMMAND_ROOT}/__default.sh" 
+    SCRIPT="${CMDROOT}/__default.sh" 
 fi
 
-exec $SCRIPT
+
+if [ -f $SCRIPT ]; then
+    exec $SCRIPT
+else
+    echo "Command '${COMMAND}' not found"
+    exit 1
+fi
