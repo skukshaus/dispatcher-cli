@@ -15,6 +15,13 @@ if [ -z $ACTION ]; then
 fi
 
 
+REPOSRC="${REPODIR}/${COMMAND}/.devx/${ACTION}.sh"
+if [ -f $REPOSRC ]; then
+    SCRIPT="${REPOSRC}"
+fi
+
+
+
 if [ -f $SCRIPT ]; then
     exec $SCRIPT
 else
