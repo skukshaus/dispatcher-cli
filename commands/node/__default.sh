@@ -4,5 +4,5 @@
 docker run -it --rm \
   -v "${REPODIR}:/w" \
   -w /w \
-  node:26 \
+  node:lts \
   sh

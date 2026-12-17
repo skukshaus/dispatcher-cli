@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
 
-#PROJECT_ROOT=$(dirname $(dirname $0))
-
 COMMAND=${1,,}
 ACTION=${2,,}
 
